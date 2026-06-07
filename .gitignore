@@ -1,0 +1,12 @@
+# Machine-specific / secret files — never commit these.
+.zshrc.local
+.gitconfig.local
+*.local
+
+# Real credential files (commit the *.example versions instead)
+config/gh/hosts.yml
+config/**/auth.json
+config/**/credentials*
+
+# macOS
+.DS_Store

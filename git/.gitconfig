@@ -1,0 +1,15 @@
+[user]
+	name = Sujal Goel
+	email = goelsujal9@gmail.com
+[http]
+	postBuffer = 524288000
+[core]
+	compression = 0
+	excludesfile = ~/.gitignore_global
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+
+# Machine-specific overrides (signing keys, work email, etc.) — NOT committed.
+# Create ~/.gitconfig.local to override any of the above on a given machine.
+[include]
+	path = ~/.gitconfig.local
