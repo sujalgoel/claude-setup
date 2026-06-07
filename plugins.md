@@ -9,6 +9,7 @@ The plugins I run in Claude Code, as configured in [`settings.json`](settings.js
 | `claude-plugins-official` | Built in to Claude Code |
 | `knowledge-work-plugins` | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) |
 | `claude-obsidian-marketplace` | [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
+| `fallow-skills` | [fallow-rs/fallow-skills](https://github.com/fallow-rs/fallow-skills) |
 
 ## Enabled plugins
 
@@ -27,5 +28,6 @@ The plugins I run in Claude Code, as configured in [`settings.json`](settings.js
 | `typescript-lsp` | Language-server intelligence for TypeScript |
 | `ralph-loop` | Recurring and self-paced task loops |
 | `claude-obsidian` | A persistent Obsidian-backed knowledge wiki |
+| `fallow` | Dead-code, duplication, and complexity analysis for TS/JS (see [Companion tools](README.md#companion-tools)) |
 
 `figma` is installed but kept disabled.

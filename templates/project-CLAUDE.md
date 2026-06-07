@@ -3,7 +3,7 @@
 > Reusable starter template. Drop into a project root and add a `## Projects` /
 > project-specific section at the bottom. The rules below are project-agnostic.
 
-## Hard rules — no exceptions
+## Hard rules (no exceptions)
 
 ## No em dashes
 

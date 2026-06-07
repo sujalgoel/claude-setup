@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — link this Claude Code setup into ~/.claude
+# install.sh: link this Claude Code setup into ~/.claude
 #
 # Symlinks CLAUDE.md, settings.json, and each custom skill into ~/.claude/.
 # Anything already there is backed up to ~/.claude-setup-backup/<timestamp> first.
@@ -43,4 +43,4 @@ done
 echo
 echo "Done."
 [ -d "$BACKUP_DIR" ] && echo "Replaced files were backed up to: ${BACKUP_DIR/#$HOME/~}"
-echo "Note: MCP servers live in ~/.claude.json — copy from mcp-servers.example.json and add your own tokens."
+echo "Note: MCP servers live in ~/.claude.json. Copy from mcp-servers.example.json and add your own tokens."

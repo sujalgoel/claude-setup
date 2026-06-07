@@ -46,6 +46,23 @@ cd ~/claude-setup
 
 Treat it like code. Prune it when a rule stops earning its place. Add to it only when Claude makes the same mistake twice. The fastest way to make the agent worse is to keep appending rules it will eventually start ignoring.
 
+## Companion tools
+
+Tools I pair with Claude Code that reinforce the rules in this file rather than fight them:
+
+- **[Fallow](https://fallow.tools)** ([fallow-rs/fallow](https://github.com/fallow-rs/fallow)): Rust-native codebase intelligence for TypeScript and JavaScript. Surfaces unused code, duplication, circular dependencies, and complexity hotspots. It gives the agent real evidence for the `Simplicity first` and `Surgical changes` principles instead of leaving them to vibes. Free static layer, MIT licensed.
+
+  It ships an [official Claude Code skill](https://docs.fallow.tools/integrations/agent-skills#claude-code) that teaches the agent how to drive the CLI, so "find the dead code and remove it" actually runs the right commands:
+
+  ```bash
+  # the CLI runs with zero install via npx
+  npx fallow dead-code      # also: dupes, health, fix --dry-run
+
+  # the Claude Code skill (the skill drives the CLI; install both)
+  /plugin marketplace add fallow-rs/fallow-skills
+  /plugin install fallow@fallow-skills
+  ```
+
 ## Disclaimer
 
 These are my preferences, shaped by how I work (no AI attribution in commits, no em dashes, never ship without being asked). Fork it, read it, and keep only what fits how you build.

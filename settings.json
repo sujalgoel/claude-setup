@@ -17,7 +17,8 @@
     "code-review@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
     "github@claude-plugins-official": true,
-    "claude-obsidian@claude-obsidian-marketplace": true
+    "claude-obsidian@claude-obsidian-marketplace": true,
+    "fallow@fallow-skills": true
   },
   "extraKnownMarketplaces": {
     "knowledge-work-plugins": {
@@ -30,6 +31,12 @@
       "source": {
         "source": "github",
         "repo": "AgriciDaniel/claude-obsidian"
+      }
+    },
+    "fallow-skills": {
+      "source": {
+        "source": "github",
+        "repo": "fallow-rs/fallow-skills"
       }
     }
   },
