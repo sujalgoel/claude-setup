@@ -1,51 +1,54 @@
-# claude-dotfiles
+# claude-setup
 
-> My personal macOS development environment — shell, git, Homebrew, Prettier, CLI tools, and Claude Code config — all in one place.
+> My Claude Code setup: the `CLAUDE.md` I run globally, my settings, skills, and plugins. Tuned over hundreds of real sessions shipping production work.
 
-![platform](https://img.shields.io/badge/platform-macOS-blue)
-![shell](https://img.shields.io/badge/shell-zsh-green)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-CLAUDE.md-d97757)
+![lines](https://img.shields.io/badge/CLAUDE.md-70%20lines-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-These are the config files I sync across machines. They're managed with plain symlinks and a small install script — no extra tools required.
+This is the configuration that sits behind every project I build with Claude Code. The centerpiece is [`CLAUDE.md`](CLAUDE.md): a short, behavioral operating manual that makes the agent act like a careful senior engineer instead of an eager intern.
+
+## Philosophy
+
+A `CLAUDE.md` is a prompt, not a config file. It competes for the model's attention every single turn, so length is a cost. Anthropic's own guidance is blunt about it: *"Bloated CLAUDE.md files cause Claude to ignore your actual instructions."* The target is under 200 lines, and the test for every line is **"would removing this cause a mistake?"**
+
+So this file is 70 lines. It encodes a handful of principles, each with the reason behind it so the model can generalize:
+
+- **Think before you code.** Surface assumptions, show competing interpretations, and stop to ask when confused instead of guessing silently.
+- **Simplicity first.** The minimum code that solves the real problem. Nothing speculative.
+- **Surgical changes.** Touch only what the task needs. No drive-by refactors.
+- **Verify before you claim done.** Turn tasks into checkable goals, write the failing test first, and show the output that proves it. A file write is not a passing build.
+
+It draws on [Anthropic's Claude Code best practices](https://code.claude.com/docs/en/best-practices), their [context-engineering guidance](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), and [Andrej Karpathy's notes](https://x.com/karpathy/status/2015883857489522876) on where coding agents go wrong.
+
+## What's inside
+
+| Path | What it is |
+|------|-----------|
+| [`CLAUDE.md`](CLAUDE.md) | The global behavioral file. Symlinked to `~/.claude/CLAUDE.md`. |
+| [`settings.json`](settings.json) | My Claude Code settings: custom statusline, enabled plugins, marketplaces, flags. |
+| [`skills/`](skills/) | Custom skills: `humanizer` (strip AI tells from public text) and `code-review-skill`. |
+| [`plugins.md`](plugins.md) | The plugins and marketplaces I run, with links. |
+| [`templates/project-CLAUDE.md`](templates/project-CLAUDE.md) | A per-project `CLAUDE.md` starter that layers on top of the global one. |
+| [`mcp-servers.example.json`](mcp-servers.example.json) | My MCP servers, with tokens scrubbed to placeholders. |
 
 ## Install
 
 ```bash
-git clone https://github.com/sujalgoel/claude-dotfiles.git ~/claude-dotfiles
-cd ~/claude-dotfiles
+git clone https://github.com/sujalgoel/claude-setup.git ~/claude-setup
+cd ~/claude-setup
 ./install.sh
 ```
 
-`install.sh` symlinks each file into your home directory. It's **idempotent** — safe to run again any time. Anything it would overwrite is first backed up to `~/.dotfiles-backup/<timestamp>/`.
+`install.sh` symlinks `CLAUDE.md`, `settings.json`, and `skills/` into `~/.claude/`. It backs up anything already there before linking, so it is safe to run again.
 
-Restore your Homebrew packages with:
+## How the file is meant to be used
 
-```bash
-brew bundle --file=Brewfile
-```
-
-## What's inside
-
-| Path | Links to | What it is |
-|------|----------|------------|
-| `zsh/.zshrc`, `zsh/.zprofile` | `~/.zshrc`, `~/.zprofile` | Shell config — PATH, aliases, autosuggestions |
-| `git/.gitconfig`, `git/.gitignore_global` | `~/.gitconfig`, `~/.gitignore_global` | Git identity, settings, global ignore rules |
-| `prettier/.prettierrc` | `~/.prettierrc` | Default Prettier formatting rules |
-| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for Claude Code |
-| `config/gh/config.yml` | `~/.config/gh/config.yml` | GitHub CLI settings |
-| `Brewfile` | — | Snapshot of installed Homebrew formulae, casks & VS Code extensions |
-
-## Secrets & machine-specific config
-
-No tokens or credentials live in this repo. Anything sensitive stays in local files that are **gitignored** and loaded automatically if present:
-
-- **`~/.zshrc.local`** — secret env vars (API tokens, etc.). Sourced at the end of `.zshrc`. Seeded from [`zsh/.zshrc.local.example`](zsh/.zshrc.local.example) on first install.
-- **`~/.gitconfig.local`** — per-machine git overrides (signing keys, work email). Pulled in via `[include]`.
-- **`config/gh/hosts.yml`** — gitignored; see [`hosts.example.yml`](config/gh/hosts.example.yml).
+Treat it like code. Prune it when a rule stops earning its place. Add to it only when Claude makes the same mistake twice. The fastest way to make the agent worse is to keep appending rules it will eventually start ignoring.
 
 ## Disclaimer
 
-These are *my* settings, tuned for *my* machine. Don't blindly run this — fork it, read through the files, and keep only what makes sense for you.
+These are my preferences, shaped by how I work (no AI attribution in commits, no em dashes, never ship without being asked). Fork it, read it, and keep only what fits how you build.
 
 ## License
 

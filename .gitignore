@@ -1,12 +1,8 @@
-# Machine-specific / secret files — never commit these.
-.zshrc.local
-.gitconfig.local
-*.local
+# Real MCP config with tokens (commit the .example instead)
+mcp-servers.json
 
-# Real credential files (commit the *.example versions instead)
-config/gh/hosts.yml
-config/**/auth.json
-config/**/credentials*
+# Nested skill git repos / state
+skills/**/.git
 
 # macOS
 .DS_Store

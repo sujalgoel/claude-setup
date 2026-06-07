@@ -1,8 +1,0 @@
-# Copy to ~/.config/gh/hosts.yml (or just run `gh auth login`).
-# The real hosts.yml is gitignored. gh stores your OAuth token in the macOS
-# keychain, not in this file — but it's kept out of git to be safe.
-github.com:
-    git_protocol: https
-    users:
-        YOUR_GITHUB_USERNAME:
-    user: YOUR_GITHUB_USERNAME
